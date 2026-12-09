@@ -38,7 +38,7 @@ export default function ProjectDetail() {
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" data-cursor="LIVE DEMO"
-                className="beam inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-black">
+                className="beam inline-flex min-h-12 items-center gap-2 rounded-full bg-btnbg px-6 font-semibold text-btnink">
                 Live demo <ArrowUpRight size={16} aria-hidden />
               </a>
             )}

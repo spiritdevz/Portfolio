@@ -37,7 +37,7 @@ export default function CustomCursor() {
   return (
     <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[95] mix-blend-normal">
       <div
-        className="-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-white text-black transition-[width,height,opacity] duration-300"
+        className="-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-btnbg text-btnink transition-[width,height,opacity] duration-300"
         style={{ width: label ? 92 : 12, height: label ? 92 : 12, opacity: label ? 1 : 0.9 }}
       >
         {label && <span className="font-mono text-[10px] font-medium tracking-widest">{label}</span>}

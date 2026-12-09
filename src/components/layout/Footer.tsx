@@ -23,7 +23,7 @@ export default function Footer() {
             Let's build<br />
             <span className="text-outline">something wild.</span>
           </h2>
-          <MagneticButton onClick={copy} className="beam rounded-full bg-white px-8 py-5 font-semibold text-black" data-cursor="COPY">
+          <MagneticButton onClick={copy} className="beam rounded-full bg-btnbg px-8 py-5 font-semibold text-btnink" data-cursor="COPY">
             <span className="flex items-center gap-2" aria-live="polite">
               {copied ? <Check size={18} /> : <Copy size={18} />}
               {copied ? 'Copied!' : profile.email}

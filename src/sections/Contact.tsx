@@ -1,8 +1,14 @@
 import { useState, type FormEvent } from 'react'
-import { Loader2, Send } from 'lucide-react'
+import { ArrowUpRight, Github, Linkedin, Loader2, Mail, Send } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
 import SpotlightCard from '@/components/motion/SpotlightCard'
-import { profile } from '@/data/socials'
+import { socials } from '@/data/socials'
+
+const SOCIAL_ICONS: Record<string, typeof Github> = {
+  GitHub: Github,
+  LinkedIn: Linkedin,
+  Email: Mail,
+}
 
 type Status = 'idle' | 'sending' | 'ok' | 'error'
 
@@ -44,9 +50,33 @@ export default function Contact() {
         <div>
           <SectionHeader eyebrow="Contact" title="Say hello." />
           <p className="max-w-md text-muted">
-            Open to internships, full-time roles and freelance projects. Or just email me at{' '}
-            <a className="text-ink underline decoration-accent underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>.
+            Open to internships, full-time roles and freelance projects. Reach out via the form or connect directly below:
           </p>
+          <div className="mt-8 grid max-w-md gap-3">
+            {socials.map((s) => {
+              const Icon = SOCIAL_ICONS[s.label] ?? ArrowUpRight
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith('http') ? '_blank' : undefined}
+                  rel={s.href.startsWith('http') ? 'noreferrer' : undefined}
+                  className="glass group flex min-h-14 items-center justify-between rounded-2xl px-4 py-3 transition-transform hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+                      <Icon size={18} aria-hidden />
+                    </span>
+                    <div>
+                      <span className="mono-label block">{s.label}</span>
+                      <span className="text-sm font-semibold text-ink">{s.handle}</span>
+                    </div>
+                  </div>
+                  <ArrowUpRight size={18} className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" aria-hidden />
+                </a>
+              )
+            })}
+          </div>
         </div>
         <SpotlightCard className="p-6 md:p-8">
           <form onSubmit={submit} noValidate className="space-y-5">
@@ -70,7 +100,7 @@ export default function Contact() {
             </div>
             <button
               type="submit" disabled={status === 'sending'} data-cursor="SEND"
-              className="beam inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 font-semibold text-black disabled:opacity-60"
+              className="beam inline-flex min-h-12 items-center gap-2 rounded-full bg-btnbg px-7 font-semibold text-btnink disabled:opacity-60"
             >
               {status === 'sending' ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
               {status === 'sending' ? 'Sending…' : 'Send message'}

@@ -66,7 +66,7 @@ export default function SelectedWorks() {
                   {p.stack.slice(0, 4).map((s) => <TechBadge key={s} label={s} />)}
                 </div>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:rotate-45" aria-hidden>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-btnbg text-btnink transition-transform group-hover:rotate-45" aria-hidden>
                 <ArrowUpRight />
               </span>
             </div>

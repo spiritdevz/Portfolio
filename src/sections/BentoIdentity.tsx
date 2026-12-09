@@ -34,35 +34,90 @@ function Clock() {
   return <span className="font-mono text-4xl tabular-nums">{t}</span>
 }
 
-/** Design-to-code slider: keyboard-accessible range input drives a clip-path. */
-function CompareSlider() {
-  const [v, setV] = useState(50)
+/** Interactive Mini Terminal: click chips or type commands (whoami, stack, utac, status). */
+const COMMANDS: Record<string, string[]> = {
+  whoami: ['Spirit Phothirak — Full-Stack Dev Intern', '4th-year Maths & CS @ KMUTNB'],
+  stack: ['Backend: C#, .NET, Nest.js, SQL Server, Oracle', 'Frontend: MudBlazor, React, TypeScript'],
+  utac: ['UTLAA: Rebuilt 8yo Angular SSO -> C# / .NET', 'Van Request: Queue job (80 -> 1 mail/req)'],
+  status: ['Open for Full-Stack / Backend roles', 'Location: Bangkok, TH (UTC+7)'],
+  help: ['Try: whoami, stack, utac, status, clear'],
+}
+
+function MiniTerminal() {
+  const [cmd, setCmd] = useState('whoami')
+  const [input, setInput] = useState('')
+  const [lines, setLines] = useState<string[]>(COMMANDS.whoami)
+
+  const run = (raw: string) => {
+    const key = raw.trim().toLowerCase()
+    if (!key) return
+    if (key === 'clear') {
+      setCmd('clear')
+      setLines([])
+      return
+    }
+    setCmd(key)
+    setLines(COMMANDS[key] ?? [`command not found: ${key}`, 'type "help" for commands'])
+  }
+
   return (
-    <div className="relative h-full min-h-56 overflow-hidden rounded-2xl border border-line">
-      <div className="absolute inset-0 grid place-items-center bg-raised p-4">
-        <pre className="font-mono text-xs text-accent2 sm:text-sm">{`<Card
-  elevation="glass"
-  motion="spring"
-/>`}</pre>
-      </div>
-      <div
-        className="absolute inset-0 grid place-items-center bg-gradient-to-br from-indigo-500/30 to-cyan-400/30 p-4"
-        style={{ clipPath: `inset(0 ${100 - v}% 0 0)` }}
-      >
-        <div className="glass w-2/3 rounded-2xl p-4 text-center">
-          <div className="mx-auto mb-2 h-2 w-1/2 rounded bg-white/60" />
-          <div className="mx-auto h-2 w-3/4 rounded bg-white/30" />
+    <div className="flex h-full min-h-56 flex-col justify-between rounded-2xl border border-line bg-[#090910] p-4 font-mono text-xs text-zinc-100">
+      <div>
+        <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
+          <div className="flex items-center gap-1.5" aria-hidden>
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          </div>
+          <span className="text-[10px] text-zinc-400">spirit@dev:~</span>
+        </div>
+
+        <div className="space-y-1.5" aria-live="polite">
+          <p className="text-zinc-400">
+            <span className="text-emerald-400">$</span> {cmd}
+          </p>
+          {lines.map((l, i) => (
+            <p key={i} className="leading-relaxed text-cyan-200/95">
+              {l}
+            </p>
+          ))}
         </div>
       </div>
-      <div className="pointer-events-none absolute inset-y-0 w-px bg-white" style={{ left: `${v}%` }} aria-hidden />
-      <input
-        type="range" min={0} max={100} value={v}
-        onChange={(e) => setV(+e.target.value)}
-        aria-label="Compare design and code"
-        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-      />
-      <span className="mono-label absolute left-3 top-3 text-white">Design</span>
-      <span className="mono-label absolute right-3 top-3">Code</span>
+
+      <div className="mt-4 space-y-2 border-t border-white/10 pt-2.5">
+        <div className="flex flex-wrap gap-1.5">
+          {(['whoami', 'stack', 'utac', 'status'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => run(k)}
+              className={`cursor-pointer rounded-md px-2 py-1 text-[11px] transition-colors ${
+                cmd === k ? 'bg-indigo-500 text-white' : 'bg-white/10 text-zinc-300 hover:bg-white/20'
+              }`}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            run(input)
+            setInput('')
+          }}
+          className="flex items-center gap-1.5"
+        >
+          <span className="text-emerald-400" aria-hidden>$</span>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="type help..."
+            aria-label="Terminal command input"
+            className="w-full bg-transparent text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+          />
+        </form>
+      </div>
     </div>
   )
 }
@@ -108,7 +163,7 @@ export default function BentoIdentity() {
           </SpotlightCard>
 
           <SpotlightCard className="p-4 md:col-span-2">
-            <CompareSlider />
+            <MiniTerminal />
           </SpotlightCard>
 
           <SpotlightCard className="p-8 md:col-span-3">

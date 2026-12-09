@@ -21,7 +21,7 @@ export default function ArchitectureViewer({ study }: { study: CaseStudy }) {
               key={o.l}
               aria-pressed={final === o.v}
               onClick={() => setFinal(o.v)}
-              className={`min-h-9 rounded-full px-4 font-mono uppercase tracking-wider transition-colors ${final === o.v ? 'bg-white text-black' : 'text-muted'}`}
+              className={`min-h-9 rounded-full px-4 font-mono uppercase tracking-wider transition-colors ${final === o.v ? 'bg-btnbg text-btnink' : 'text-muted'}`}
             >
               {o.l}
             </button>

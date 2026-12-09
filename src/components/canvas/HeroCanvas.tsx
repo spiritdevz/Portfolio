@@ -4,6 +4,7 @@ import HeroScene from './HeroScene'
 import { useMousePosition } from '@/hooks/useMousePosition'
 import { useInViewport } from '@/hooks/useInViewport'
 import { useIsTouch, useReducedMotion } from '@/hooks/useReducedMotion'
+import { useTheme } from '@/hooks/useTheme'
 
 function hasWebGL() {
   try {
@@ -36,6 +37,7 @@ export default function HeroCanvas() {
   const pointer = useMousePosition()
   const touch = useIsTouch()
   const reduced = useReducedMotion()
+  const { theme, accent } = useTheme()
   const [ref, visible] = useInViewport<HTMLDivElement>()
   const ok = useMemo(hasWebGL, [])
 
@@ -53,7 +55,7 @@ export default function HeroCanvas() {
             aria-hidden
           >
             <Suspense fallback={null}>
-              <HeroScene pointer={pointer} lowPower={touch} />
+              <HeroScene pointer={pointer} lowPower={touch} theme={theme} accent={accent} />
             </Suspense>
           </Canvas>
         </Boundary>
